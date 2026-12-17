@@ -12,15 +12,15 @@
 
     body {
       min-height: 100vh;
+      min-height: 100dvh;
       font-family: 'Pretendard', sans-serif;
       color: #2b2633;
-      /* 차분한 노을과 황혼의 파스텔 그라데이션 */
       background: linear-gradient(135deg, #f8e4d4 0%, #ebd4e0 48%, #c9d2e8 100%);
       background-attachment: fixed;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 40px 16px 60px;
+      padding: 32px 16px 48px;
       overflow-x: hidden;
     }
 
@@ -63,19 +63,38 @@
       border: 1px solid rgba(255, 255, 255, 0.8);
       border-radius: 24px;
       box-shadow: 0 20px 50px rgba(68, 56, 86, 0.1);
-      padding: 40px 32px;
+      padding: 36px 32px;
     }
 
     .view {
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 20px;
+    }
+
+    .config-warning {
+      background: rgba(201, 74, 90, 0.12);
+      border: 1px solid rgba(201, 74, 90, 0.3);
+      color: #7d2934;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
     }
 
     header {
       text-align: center;
       border-bottom: 1px solid rgba(43, 38, 51, 0.08);
-      padding-bottom: 20px;
+      padding-bottom: 18px;
+    }
+    .badge-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
     }
     header .badge {
       display: inline-block;
@@ -85,12 +104,43 @@
       background: rgba(108, 84, 120, 0.12);
       padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 10px;
       word-break: break-word;
     }
+    .conn-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #2f6f55;
+      background: rgba(61, 153, 112, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .conn-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #3d9970;
+    }
+    .conn-badge.syncing {
+      color: #8f6417;
+      background: rgba(212, 155, 53, 0.14);
+    }
+    .conn-badge.syncing .conn-dot {
+      background: #d49b35;
+    }
+    .conn-badge.offline {
+      color: #8a3846;
+      background: rgba(184, 92, 107, 0.14);
+    }
+    .conn-badge.offline .conn-dot {
+      background: #b85c6b;
+    }
+
     header h1 {
       font-family: 'Gowun Batang', serif;
-      font-size: 28px;
+      font-size: 27px;
       font-weight: 700;
       color: #292233;
       margin-bottom: 6px;
@@ -148,13 +198,15 @@
 
     /* 소설 본문 영역 */
     #novel-box {
-      min-height: 260px;
-      max-height: 55vh;
+      min-height: 240px;
+      max-height: 50vh;
+      max-height: 50dvh;
       overflow-y: auto;
-      padding: 12px 6px;
+      padding: 10px 6px;
       display: flex;
       flex-direction: column;
       gap: 14px;
+      scroll-behavior: smooth;
     }
 
     .empty-state {
@@ -171,7 +223,7 @@
       border-radius: 14px;
       padding: 14px 18px;
       box-shadow: 0 4px 12px rgba(68, 56, 86, 0.04);
-      animation: fadeIn 0.35s ease;
+      animation: fadeIn 0.3s ease;
     }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
@@ -184,6 +236,7 @@
       line-height: 1.75;
       color: #241f2d;
       word-break: keep-all;
+      overflow-wrap: anywhere;
     }
 
     .sentence-meta {
@@ -199,21 +252,65 @@
       color: #6c5478;
     }
 
-    /* 문장 입력 폼 */
-    #story-form {
+    /* 입력 폼 상단 작성 중 표시 영역 */
+    .story-footer {
       border-top: 1px solid rgba(43, 38, 51, 0.08);
-      padding-top: 20px;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
+    .typing-bar {
+      min-height: 20px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 4px;
+      font-size: 13px;
+      color: #6c5478;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .typing-bar.active {
+      opacity: 1;
+    }
+    .typing-bar.warn {
+      color: #8a5661;
+      font-size: 12px;
+    }
+    .typing-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .typing-dots span {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #8d6b94;
+      animation: typingPulse 1.2s infinite ease-in-out;
+    }
+    .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+    .typing-bar.warn .typing-dots {
+      display: none;
+    }
+    @keyframes typingPulse {
+      0%, 80%, 100% { transform: scale(0.75); opacity: 0.35; }
+      40% { transform: scale(1.1); opacity: 1; }
+    }
+
+    /* 문장 입력 폼 */
     .input-row {
       display: flex;
       gap: 10px;
     }
     input {
       border: 1px solid rgba(43, 38, 51, 0.12);
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       border-radius: 12px;
       padding: 12px 14px;
-      font-size: 15px;
+      font-size: 16px; /* iOS 자동 확대 방지 */
       font-family: inherit;
       outline: none;
       transition: border-color 0.2s;
@@ -245,7 +342,8 @@
     .primary-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
     @media (max-width: 540px) {
-      .container { padding: 26px 18px; }
+      .container { padding: 24px 16px; }
+      header h1 { font-size: 23px; }
       .input-row { flex-direction: column; }
       .short-input { width: 100%; }
     }
@@ -257,10 +355,15 @@
   <main class="container">
     <!-- 화면 1: 코드 입력 -->
     <div id="entry-view" class="view">
+      <div id="config-warning" class="config-warning hidden">
+        <strong>Firebase 설정값이 아직 비어 있습니다.</strong><br />
+        코드의 <code>firebaseConfig</code>에 본인 Firebase 프로젝트 값을 넣어야 다른 기기와 실시간으로 공유됩니다.
+      </div>
+
       <header>
         <span class="badge">✉️ 주제: 작별</span>
         <h1>안녕, 그리고 남겨진 문장들</h1>
-        <p>코드를 입력해 우리의 릴레이 소설에 접속하세요</p>
+        <p>각자 다른 기기에서 같은 코드로 실시간 이어 쓰기</p>
       </header>
 
       <form id="code-form">
@@ -275,7 +378,7 @@
         />
         <button type="submit" class="primary-btn">입장하기</button>
         <p class="hint">
-          같은 코드를 입력한 사람끼리만 같은 이야기를 공유합니다.<br />
+          같은 코드를 입력하면 폰·PC 어디서든 같은 이야기가 실시간으로 보입니다.<br />
           새 코드를 입력하면 그 자리에서 새로운 이야기가 열립니다.
         </p>
       </form>
@@ -285,11 +388,17 @@
     <div id="room-view" class="view hidden">
       <div>
         <div class="room-nav">
-          <button type="button" id="back-btn" class="ghost-btn">← 다른 코드로 이동</button>
-          <button type="button" id="copy-link-btn" class="ghost-btn">링크 복사</button>
+          <button type="button" id="back-btn" class="ghost-btn">← 다른 코드</button>
+          <button type="button" id="share-btn" class="ghost-btn">공유 / 링크 복사</button>
         </div>
         <header>
-          <span class="badge" id="room-code-badge">코드</span>
+          <div class="badge-row">
+            <span class="badge" id="room-code-badge">코드</span>
+            <span class="conn-badge syncing" id="conn-badge">
+              <span class="conn-dot"></span>
+              <span id="conn-text">연결 확인 중...</span>
+            </span>
+          </div>
           <h1>안녕, 그리고 남겨진 문장들</h1>
           <p>한 문장씩 이어 쓰는 실시간 릴레이 소설</p>
         </header>
@@ -299,23 +408,33 @@
         <div class="empty-state">이야기를 불러오는 중...</div>
       </section>
 
-      <form id="story-form">
-        <div class="input-row">
-          <input id="author-input" class="short-input" type="text" placeholder="작성자 이름" maxlength="12" required />
-          <input id="sentence-input" class="grow-input" type="text" placeholder="다음 한 문장을 이어 써주세요 (최대 120자)" maxlength="120" required />
-          <button type="submit" id="submit-btn" class="primary-btn">등록</button>
+      <div class="story-footer">
+        <div id="typing-bar" class="typing-bar" aria-live="polite">
+          <span class="typing-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span id="typing-text"></span>
         </div>
-      </form>
+
+        <form id="story-form">
+          <div class="input-row">
+            <input id="author-input" class="short-input" type="text" placeholder="작성자 이름" maxlength="12" required />
+            <input id="sentence-input" class="grow-input" type="text" placeholder="다음 한 문장을 이어 써주세요 (최대 120자)" maxlength="120" required />
+            <button type="submit" id="submit-btn" class="primary-btn">등록</button>
+          </div>
+        </form>
+      </div>
     </div>
   </main>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp
+      getFirestore, collection, doc, addDoc, setDoc, deleteDoc,
+      onSnapshot, query, orderBy, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // 본인의 Firebase 설정값으로 교체하세요
+    // ==============================================
+    // 본인의 Firebase 설정값으로 반드시 교체하세요
+    // ==============================================
     const firebaseConfig = {
   apiKey: "AIzaSyBwvv-mekYovu9u0x-_zH-bvDCKyVa2Dag",
   authDomain: "write-repeat.firebaseapp.com",
@@ -325,33 +444,109 @@
   messagingSenderId: "826221077416",
   appId: "1:826221077416:web:c9e89cc51505a94f58b39d"
 };
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+
+
+    const isConfigReady =
+      Boolean(firebaseConfig.apiKey) &&
+      !firebaseConfig.apiKey.startsWith("YOUR_") &&
+      Boolean(firebaseConfig.projectId) &&
+      !firebaseConfig.projectId.startsWith("YOUR_");
 
     const entryView = document.getElementById("entry-view");
     const roomView = document.getElementById("room-view");
+    const configWarning = document.getElementById("config-warning");
     const codeForm = document.getElementById("code-form");
     const roomCodeInput = document.getElementById("room-code-input");
     const roomCodeBadge = document.getElementById("room-code-badge");
+    const connBadge = document.getElementById("conn-badge");
+    const connText = document.getElementById("conn-text");
     const backBtn = document.getElementById("back-btn");
-    const copyLinkBtn = document.getElementById("copy-link-btn");
+    const shareBtn = document.getElementById("share-btn");
 
     const novelBox = document.getElementById("novel-box");
+    const typingBar = document.getElementById("typing-bar");
+    const typingText = document.getElementById("typing-text");
     const storyForm = document.getElementById("story-form");
     const authorInput = document.getElementById("author-input");
     const sentenceInput = document.getElementById("sentence-input");
     const submitBtn = document.getElementById("submit-btn");
 
+    if (!isConfigReady) {
+      configWarning.classList.remove("hidden");
+    }
+
+    const db = isConfigReady ? getFirestore(initializeApp(firebaseConfig)) : null;
+
+    // 탭/기기별 고유 ID (같은 PC에서 탭 2개를 열어도 서로 구분됨)
+    function getClientId() {
+      try {
+        let id = sessionStorage.getItem("relay_client_id");
+        if (!id) {
+          id = (window.crypto && crypto.randomUUID)
+            ? crypto.randomUUID()
+            : `c_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+          sessionStorage.setItem("relay_client_id", id);
+        }
+        return id;
+      } catch (e) {
+        return `c_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+      }
+    }
+    const myClientId = getClientId();
+
+    const TYPING_HEARTBEAT_MS = 3000;
+    const TYPING_IDLE_MS = 3500;
+    const TYPING_STALE_MS = 10000;
+
     let currentCode = null;
     let currentRoomDocId = null;
+    let activeTypingRoomId = null;
     let unsubSentences = null;
+    let unsubTyping = null;
+    let typingIdleTimer = null;
+    let typingCleanupTimer = null;
+    let isTypingActive = false;
+    let lastTypingSentAt = 0;
+    let lastTypingAuthor = "";
+    let typingDocs = [];
+    let typingPermError = false;
+    let isFirstLoad = true;
+    let justSubmitted = false;
 
-    // 한글·특수문자·공백 포함 코드를 Firestore 안전한 문서 ID로 변환
+    function setConnectionStatus(state, label) {
+      connBadge.classList.remove("syncing", "offline");
+      if (state === "syncing") connBadge.classList.add("syncing");
+      if (state === "offline") connBadge.classList.add("offline");
+      connText.textContent = label;
+    }
+
+    function explainError(err) {
+      if (!err) return "알 수 없는 오류가 발생했습니다.";
+      switch (err.code) {
+        case "permission-denied":
+          return "Firestore 보안 규칙에서 읽기/쓰기가 막혀 있습니다.";
+        case "unavailable":
+          return "네트워크 연결을 확인해주세요.";
+        case "not-found":
+          return "Firestore 데이터베이스가 아직 생성되지 않았습니다.";
+        case "invalid-api-key":
+          return "firebaseConfig의 apiKey가 올바르지 않습니다.";
+        default:
+          return "Firebase 설정값과 인터넷 연결을 확인해주세요.";
+      }
+    }
+
     function codeToDocId(rawCode) {
       const normalized = rawCode.trim().replace(/\s+/g, " ").toLowerCase();
       const bytes = new TextEncoder().encode(normalized);
       const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
       return `r_${hex}`;
+    }
+
+    function getShareUrl(code) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("room", code);
+      return url.toString();
     }
 
     function updateUrlCode(code) {
@@ -368,15 +563,127 @@
       }
     }
 
-    function showEntry() {
-      currentCode = null;
-      currentRoomDocId = null;
-      updateUrlCode(null);
+    // 작성 중 상태 화면 렌더링
+    function renderTypingIndicator() {
+      if (typingPermError) {
+        typingBar.classList.add("active", "warn");
+        typingText.textContent = "작성 중 표시를 켜려면 Firestore 규칙에 typing 경로를 추가해주세요.";
+        return;
+      }
+
+      typingBar.classList.remove("warn");
+      const now = Date.now();
+
+      // 최근 10초 이내 갱신된 다른 참여자만 표시 + 중복 이름 정리
+      const uniqueNames = [];
+      typingDocs.forEach((item) => {
+        if (now - item.updatedMs > TYPING_STALE_MS) return;
+        const name = item.author || "누군가";
+        if (!uniqueNames.includes(name)) uniqueNames.push(name);
+      });
+
+      if (uniqueNames.length === 0) {
+        typingBar.classList.remove("active");
+        typingText.textContent = "";
+        return;
+      }
+
+      let label = "";
+      if (uniqueNames.length === 1) {
+        const only = uniqueNames[0];
+        label = only === "누군가" ? "누군가 작성 중..." : `${only}님이 작성 중...`;
+      } else if (uniqueNames.length === 2) {
+        const formatted = uniqueNames.map((n) => (n === "누군가" ? "누군가" : `${n}님`));
+        label = `${formatted.join(", ")}이 작성 중...`;
+      } else {
+        const first = uniqueNames[0] === "누군가" ? "누군가" : `${uniqueNames[0]}님`;
+        label = `${first} 외 ${uniqueNames.length - 1}명이 작성 중...`;
+      }
+
+      typingText.textContent = label;
+      typingBar.classList.add("active");
+    }
+
+    // 내 작성 중 상태 삭제
+    function clearMyTyping() {
+      clearTimeout(typingIdleTimer);
+      typingIdleTimer = null;
+
+      const roomIdToClear = activeTypingRoomId;
+      isTypingActive = false;
+      lastTypingSentAt = 0;
+      lastTypingAuthor = "";
+      activeTypingRoomId = null;
+
+      if (!db || !roomIdToClear) return;
+
+      const typingDocRef = doc(db, "farewell_rooms", roomIdToClear, "typing", myClientId);
+      deleteDoc(typingDocRef).catch(() => {});
+    }
+
+    // 입력 시 내 작성 중 상태 전송 (3초 스로틀링)
+    function handleTypingInput() {
+      if (!db || !currentRoomDocId || !navigator.onLine) return;
+
+      const hasText = sentenceInput.value.trim().length > 0;
+      if (!hasText) {
+        clearMyTyping();
+        return;
+      }
+
+      clearTimeout(typingIdleTimer);
+      typingIdleTimer = setTimeout(() => {
+        clearMyTyping();
+      }, TYPING_IDLE_MS);
+
+      const author = authorInput.value.trim() || "누군가";
+      const now = Date.now();
+
+      if (
+        !isTypingActive ||
+        activeTypingRoomId !== currentRoomDocId ||
+        author !== lastTypingAuthor ||
+        now - lastTypingSentAt >= TYPING_HEARTBEAT_MS
+      ) {
+        isTypingActive = true;
+        activeTypingRoomId = currentRoomDocId;
+        lastTypingAuthor = author;
+        lastTypingSentAt = now;
+
+        const typingDocRef = doc(db, "farewell_rooms", currentRoomDocId, "typing", myClientId);
+        setDoc(typingDocRef, {
+          author,
+          updatedAt: serverTimestamp()
+        }).catch(() => {});
+      }
+    }
+
+    function cleanupRoomListeners() {
+      clearMyTyping();
 
       if (unsubSentences) {
         unsubSentences();
         unsubSentences = null;
       }
+      if (unsubTyping) {
+        unsubTyping();
+        unsubTyping = null;
+      }
+      if (typingCleanupTimer) {
+        clearInterval(typingCleanupTimer);
+        typingCleanupTimer = null;
+      }
+      typingDocs = [];
+      typingPermError = false;
+      typingBar.classList.remove("active", "warn");
+      typingText.textContent = "";
+    }
+
+    function showEntry() {
+      cleanupRoomListeners();
+      currentCode = null;
+      currentRoomDocId = null;
+      updateUrlCode(null);
 
       roomView.classList.add("hidden");
       entryView.classList.remove("hidden");
@@ -387,27 +694,51 @@
       const displayCode = rawCode.trim().replace(/\s+/g, " ");
       if (!displayCode) return;
 
-      if (unsubSentences) {
-        unsubSentences();
-        unsubSentences = null;
+      if (!db) {
+        alert("먼저 index.html 안의 firebaseConfig에 본인 Firebase 설정값을 넣어주세요.");
+        return;
       }
+
+      cleanupRoomListeners();
 
       currentCode = displayCode;
       currentRoomDocId = codeToDocId(displayCode);
+      isFirstLoad = true;
       updateUrlCode(displayCode);
 
       entryView.classList.add("hidden");
       roomView.classList.remove("hidden");
       roomCodeBadge.textContent = `✉️ 작별 · 코드: ${displayCode}`;
       authorInput.value = localStorage.getItem("relay_author") || "";
-      novelBox.innerHTML = `<div class="empty-state">이야기를 불러오는 중...</div>`;
+      novelBox.innerHTML = `<div class="empty-state">서버에 연결하는 중...</div>`;
+      setConnectionStatus("syncing", "연결 확인 중...");
 
+      // 1) 문장 실시간 구독
       const sentencesRef = collection(db, "farewell_rooms", currentRoomDocId, "sentences");
       const q = query(sentencesRef, orderBy("createdAt", "asc"));
 
       unsubSentences = onSnapshot(
         q,
+        { includeMetadataChanges: true },
         (snapshot) => {
+          if (!navigator.onLine) {
+            setConnectionStatus("offline", "오프라인");
+          } else if (snapshot.metadata.hasPendingWrites) {
+            setConnectionStatus("syncing", "전송·동기화 중...");
+          } else if (snapshot.metadata.fromCache) {
+            setConnectionStatus("syncing", "서버 동기화 중...");
+          } else {
+            setConnectionStatus("connected", "실시간 연결됨");
+          }
+
+          if (snapshot.empty && snapshot.metadata.fromCache) {
+            novelBox.innerHTML = `<div class="empty-state">서버에서 이야기를 불러오는 중...</div>`;
+            return;
+          }
+
+          const isNearBottom =
+            novelBox.scrollHeight - novelBox.scrollTop - novelBox.clientHeight < 120;
+
           novelBox.innerHTML = "";
 
           if (snapshot.empty) {
@@ -416,11 +747,25 @@
                 아직 남겨진 문장이 없습니다.<br />
                 이 코드의 <strong>첫 문장</strong>을 열어주세요.
               </div>`;
+            isFirstLoad = false;
+            justSubmitted = false;
             return;
           }
 
-          snapshot.docs.forEach((docSnap, index) => {
-            const item = docSnap.data();
+          const sortedDocs = [...snapshot.docs].sort((a, b) => {
+            const dataA = a.data({ serverTimestamps: "estimate" });
+            const dataB = b.data({ serverTimestamps: "estimate" });
+            const tA = dataA.createdAt ? dataA.createdAt.toMillis() : (dataA.clientTime || 0);
+            const tB = dataB.createdAt ? dataB.createdAt.toMillis() : (dataB.clientTime || 0);
+            if (tA !== tB) return tA - tB;
+            const cA = dataA.clientTime || 0;
+            const cB = dataB.clientTime || 0;
+            if (cA !== cB) return cA - cB;
+            return a.id.localeCompare(b.id);
+          });
+
+          sortedDocs.forEach((docSnap, index) => {
+            const item = docSnap.data({ serverTimestamps: "estimate" });
             const card = document.createElement("article");
             card.className = "sentence-card";
 
@@ -428,11 +773,13 @@
               ? item.createdAt.toDate().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" })
               : "방금 전";
 
+            const pendingMark = docSnap.metadata.hasPendingWrites ? " · 전송 중" : "";
+
             card.innerHTML = `
               <p class="sentence-text"></p>
               <div class="sentence-meta">
                 <span class="author-tag"></span>
-                <span>#${index + 1} · ${timeStr}</span>
+                <span>#${index + 1} · ${timeStr}${pendingMark}</span>
               </div>
             `;
             card.querySelector(".sentence-text").textContent = item.text;
@@ -441,14 +788,79 @@
             novelBox.appendChild(card);
           });
 
-          novelBox.scrollTop = novelBox.scrollHeight;
+          if (isFirstLoad || isNearBottom || justSubmitted) {
+            novelBox.scrollTop = novelBox.scrollHeight;
+          }
+          isFirstLoad = false;
+          justSubmitted = false;
         },
         (err) => {
-          novelBox.innerHTML = `<div class="empty-state">불러오기에 실패했습니다.<br />Firebase 설정과 규칙을 확인해주세요.</div>`;
+          setConnectionStatus("offline", "연결 실패");
+          const msg = explainError(err);
+          novelBox.innerHTML = "";
+          const stateDiv = document.createElement("div");
+          stateDiv.className = "empty-state";
+          stateDiv.textContent = `불러오기에 실패했습니다. (${msg})`;
+          novelBox.appendChild(stateDiv);
           console.error(err);
         }
       );
+
+      // 2) 작성 중 상태 실시간 구독
+      const typingColRef = collection(db, "farewell_rooms", currentRoomDocId, "typing");
+      unsubTyping = onSnapshot(
+        typingColRef,
+        (snapshot) => {
+          typingPermError = false;
+          typingDocs = snapshot.docs
+            .filter((docSnap) => docSnap.id !== myClientId)
+            .map((docSnap) => {
+              const data = docSnap.data({ serverTimestamps: "estimate" });
+              return {
+                id: docSnap.id,
+                author: (data.author || "누군가").trim(),
+                updatedMs: data.updatedAt ? data.updatedAt.toMillis() : 0
+              };
+            });
+          renderTypingIndicator();
+        },
+        (err) => {
+          if (err.code === "permission-denied") {
+            typingPermError = true;
+            renderTypingIndicator();
+          }
+          console.warn("typing listener error:", err);
+        }
+      );
+
+      // 오래된 작성 중 표시 자동 만료 체크 (2초마다)
+      typingCleanupTimer = setInterval(renderTypingIndicator, 2000);
     }
+
+    // 입력 이벤트 연결
+    sentenceInput.addEventListener("input", handleTypingInput);
+    authorInput.addEventListener("input", () => {
+      if (sentenceInput.value.trim().length > 0) {
+        handleTypingInput();
+      }
+    });
+    sentenceInput.addEventListener("blur", (e) => {
+      if (e.relatedTarget !== authorInput) {
+        clearMyTyping();
+      }
+    });
+
+    // 탭 닫기·이탈 시 작성 중 상태 정리
+    window.addEventListener("pagehide", clearMyTyping);
+    window.addEventListener("beforeunload", clearMyTyping);
+
+    // 네트워크 끊김/복구 즉시 반영
+    window.addEventListener("offline", () => {
+      if (currentRoomDocId) setConnectionStatus("offline", "오프라인");
+    });
+    window.addEventListener("online", () => {
+      if (currentRoomDocId) setConnectionStatus("syncing", "다시 연결 중...");
+    });
 
     // 코드 입력으로 입장
     codeForm.addEventListener("submit", (e) => {
@@ -459,45 +871,65 @@
     // 다른 코드로 돌아가기
     backBtn.addEventListener("click", showEntry);
 
-    // 현재 코드 링크 복사
-    copyLinkBtn.addEventListener("click", async () => {
+    // 공유(모바일) / 링크 복사(PC)
+    shareBtn.addEventListener("click", async () => {
       if (!currentCode) return;
-      const url = new URL(window.location.href);
-      url.searchParams.set("room", currentCode);
-      const shareUrl = url.toString();
+      const shareUrl = getShareUrl(currentCode);
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "우리의 작별 — 한 문장 릴레이 소설",
+            text: `코드 '${currentCode}'로 같이 이어 써요!`,
+            url: shareUrl
+          });
+          return;
+        } catch (err) {
+          if (err.name === "AbortError") return;
+        }
+      }
 
       try {
         await navigator.clipboard.writeText(shareUrl);
-        copyLinkBtn.textContent = "복사됨!";
-        setTimeout(() => { copyLinkBtn.textContent = "링크 복사"; }, 1500);
+        shareBtn.textContent = "링크 복사됨!";
+        setTimeout(() => { shareBtn.textContent = "공유 / 링크 복사"; }, 1500);
       } catch (err) {
-        prompt("아래 링크를 복사해 공유하세요:", shareUrl);
+        prompt("아래 링크를 복사해 다른 기기로 공유하세요:", shareUrl);
       }
     });
 
     // 문장 등록
     storyForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!currentRoomDocId) return;
+      if (!db || !currentRoomDocId) return;
 
       const author = authorInput.value.trim();
       const text = sentenceInput.value.trim();
       if (!author || !text) return;
 
+      if (!navigator.onLine) {
+        alert("인터넷 연결이 끊겨 있습니다. 연결 후 다시 등록해주세요.");
+        return;
+      }
+
       localStorage.setItem("relay_author", author);
       submitBtn.disabled = true;
+      justSubmitted = true;
+      clearMyTyping();
 
       try {
         const sentencesRef = collection(db, "farewell_rooms", currentRoomDocId, "sentences");
         await addDoc(sentencesRef, {
           author,
           text,
+          clientTime: Date.now(),
           createdAt: serverTimestamp()
         });
         sentenceInput.value = "";
         sentenceInput.focus();
       } catch (err) {
-        alert("저장에 실패했습니다. Firebase 설정과 규칙을 확인해주세요.");
+        justSubmitted = false;
+        alert(`저장에 실패했습니다. (${explainError(err)})`);
         console.error(err);
       } finally {
         submitBtn.disabled = false;
