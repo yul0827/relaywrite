@@ -3,25 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>우리의 졸업 — 한 문장 릴레이 소설</title>
+  <title>우리의 작별 — 한 문장 릴레이 소설</title>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Pretendard:wght@400;600&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    .hidden { display: none !important; }
+
     body {
       min-height: 100vh;
       font-family: 'Pretendard', sans-serif;
-      color: #2d2a32;
-      /* 따뜻한 졸업식 오후 노을 & 벚꽃 파스텔 그라데이션 */
-      background: linear-gradient(135deg, #fce4ec 0%, #fff3e0 45%, #e8eaf6 100%);
+      color: #2b2633;
+      /* 차분한 노을과 황혼의 파스텔 그라데이션 */
+      background: linear-gradient(135deg, #f8e4d4 0%, #ebd4e0 48%, #c9d2e8 100%);
       background-attachment: fixed;
       display: flex;
       justify-content: center;
-      padding: 40px 16px 120px;
+      align-items: center;
+      padding: 40px 16px 60px;
       overflow-x: hidden;
     }
 
-    /* 흩날리는 꽃잎 배경 효과 */
+    /* 천천히 흩날리는 꽃잎·낙엽 효과 */
     .petals {
       position: fixed;
       inset: 0;
@@ -32,17 +35,20 @@
     .petal {
       position: absolute;
       top: -10%;
-      width: 14px;
-      height: 10px;
-      background: rgba(255, 182, 193, 0.65);
+      width: 13px;
+      height: 9px;
+      background: rgba(192, 132, 151, 0.45);
       border-radius: 150% 0 150% 0;
       animation: fall linear infinite;
     }
+    .petal:nth-child(even) {
+      background: rgba(217, 179, 140, 0.45);
+    }
     @keyframes fall {
       0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0; }
-      10% { opacity: 0.9; }
-      90% { opacity: 0.8; }
-      100% { transform: translateY(110vh) rotate(360deg) translateX(60px); opacity: 0; }
+      12% { opacity: 0.85; }
+      88% { opacity: 0.7; }
+      100% { transform: translateY(110vh) rotate(320deg) translateX(55px); opacity: 0; }
     }
 
     /* 메인 유리 질감(Glassmorphism) 컨테이너 */
@@ -51,43 +57,93 @@
       z-index: 1;
       width: 100%;
       max-width: 720px;
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
       border-radius: 24px;
-      box-shadow: 0 20px 50px rgba(100, 80, 110, 0.08);
+      box-shadow: 0 20px 50px rgba(68, 56, 86, 0.1);
       padding: 40px 32px;
+    }
+
+    .view {
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 22px;
     }
 
     header {
       text-align: center;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      border-bottom: 1px solid rgba(43, 38, 51, 0.08);
       padding-bottom: 20px;
     }
     header .badge {
       display: inline-block;
       font-size: 12px;
       font-weight: 600;
-      color: #ad5c7c;
-      background: rgba(255, 182, 193, 0.25);
+      color: #6c5478;
+      background: rgba(108, 84, 120, 0.12);
       padding: 4px 12px;
       border-radius: 999px;
       margin-bottom: 10px;
+      word-break: break-word;
     }
     header h1 {
       font-family: 'Gowun Batang', serif;
       font-size: 28px;
       font-weight: 700;
-      color: #2b2430;
+      color: #292233;
       margin-bottom: 6px;
+      word-break: keep-all;
     }
     header p {
       font-size: 14px;
-      color: #6b6373;
+      color: #645a70;
+    }
+
+    /* 코드 입력 화면 */
+    #code-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 420px;
+      width: 100%;
+      margin: 4px auto 0;
+    }
+    .code-input {
+      text-align: center;
+      font-size: 17px;
+      padding: 14px 16px;
+      letter-spacing: 0.04em;
+    }
+    .hint {
+      text-align: center;
+      font-size: 12.5px;
+      color: #7d728a;
+      line-height: 1.6;
+    }
+
+    /* 방 상단 버튼 바 */
+    .room-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .ghost-btn {
+      background: rgba(255, 255, 255, 0.72);
+      color: #5b4966;
+      border: 1px solid rgba(108, 84, 120, 0.22);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .ghost-btn:hover {
+      background: rgba(255, 255, 255, 0.95);
     }
 
     /* 소설 본문 영역 */
@@ -104,16 +160,17 @@
     .empty-state {
       margin: auto;
       text-align: center;
-      color: #8c8294;
+      color: #7d728a;
       font-family: 'Gowun Batang', serif;
       line-height: 1.8;
+      padding: 20px 0;
     }
 
     .sentence-card {
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.84);
       border-radius: 14px;
       padding: 14px 18px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      box-shadow: 0 4px 12px rgba(68, 56, 86, 0.04);
       animation: fadeIn 0.35s ease;
     }
     @keyframes fadeIn {
@@ -125,7 +182,7 @@
       font-family: 'Gowun Batang', serif;
       font-size: 17px;
       line-height: 1.75;
-      color: #241e29;
+      color: #241f2d;
       word-break: keep-all;
     }
 
@@ -135,19 +192,16 @@
       justify-content: space-between;
       align-items: center;
       font-size: 12px;
-      color: #8e8496;
+      color: #847991;
     }
     .author-tag {
       font-weight: 600;
-      color: #8c4a6b;
+      color: #6c5478;
     }
 
-    /* 입력 폼 */
-    form {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      border-top: 1px solid rgba(0, 0, 0, 0.06);
+    /* 문장 입력 폼 */
+    #story-form {
+      border-top: 1px solid rgba(43, 38, 51, 0.08);
       padding-top: 20px;
     }
     .input-row {
@@ -155,7 +209,7 @@
       gap: 10px;
     }
     input {
-      border: 1px solid rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(43, 38, 51, 0.12);
       background: rgba(255, 255, 255, 0.9);
       border-radius: 12px;
       padding: 12px 14px;
@@ -165,17 +219,17 @@
       transition: border-color 0.2s;
     }
     input:focus {
-      border-color: #d47a9c;
+      border-color: #8d6b94;
     }
-    #author-input {
+    .short-input {
       width: 130px;
       flex-shrink: 0;
     }
-    #sentence-input {
+    .grow-input {
       flex: 1;
     }
-    button {
-      background: linear-gradient(135deg, #d87a9e, #b565a7);
+    .primary-btn {
+      background: linear-gradient(135deg, #8e6c88, #5e6087);
       color: white;
       border: none;
       border-radius: 12px;
@@ -183,41 +237,76 @@
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
       transition: opacity 0.2s, transform 0.1s;
     }
-    button:hover { opacity: 0.92; }
-    button:active { transform: scale(0.98); }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .primary-btn:hover { opacity: 0.92; }
+    .primary-btn:active { transform: scale(0.98); }
+    .primary-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
     @media (max-width: 540px) {
-      .container { padding: 24px 18px; }
+      .container { padding: 26px 18px; }
       .input-row { flex-direction: column; }
-      #author-input { width: 100%; }
+      .short-input { width: 100%; }
     }
   </style>
 </head>
 <body>
-  <!-- 배경 꽃잎 컨테이너 -->
   <div class="petals" id="petals"></div>
 
   <main class="container">
-    <header>
-      <span class="badge">🎓 주제: 졸업</span>
-      <h1>우리의 마지막, 그리고 시작</h1>
-      <p>한 문장씩 이어 쓰는 실시간 릴레이 소설</p>
-    </header>
+    <!-- 화면 1: 코드 입력 -->
+    <div id="entry-view" class="view">
+      <header>
+        <span class="badge">✉️ 주제: 작별</span>
+        <h1>안녕, 그리고 남겨진 문장들</h1>
+        <p>코드를 입력해 우리의 릴레이 소설에 접속하세요</p>
+      </header>
 
-    <section id="novel-box">
-      <div class="empty-state">이야기를 불러오는 중...</div>
-    </section>
+      <form id="code-form">
+        <input
+          id="room-code-input"
+          class="code-input"
+          type="text"
+          placeholder="접속 코드 입력 (예: 3학년2반, 1234)"
+          maxlength="24"
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="primary-btn">입장하기</button>
+        <p class="hint">
+          같은 코드를 입력한 사람끼리만 같은 이야기를 공유합니다.<br />
+          새 코드를 입력하면 그 자리에서 새로운 이야기가 열립니다.
+        </p>
+      </form>
+    </div>
 
-    <form id="story-form">
-      <div class="input-row">
-        <input id="author-input" type="text" placeholder="작성자 이름" maxlength="12" required />
-        <input id="sentence-input" type="text" placeholder="다음 한 문장을 이어 써주세요 (최대 120자)" maxlength="120" required />
-        <button type="submit" id="submit-btn">등록</button>
+    <!-- 화면 2: 해당 코드의 릴레이 소설 -->
+    <div id="room-view" class="view hidden">
+      <div>
+        <div class="room-nav">
+          <button type="button" id="back-btn" class="ghost-btn">← 다른 코드로 이동</button>
+          <button type="button" id="copy-link-btn" class="ghost-btn">링크 복사</button>
+        </div>
+        <header>
+          <span class="badge" id="room-code-badge">코드</span>
+          <h1>안녕, 그리고 남겨진 문장들</h1>
+          <p>한 문장씩 이어 쓰는 실시간 릴레이 소설</p>
+        </header>
       </div>
-    </form>
+
+      <section id="novel-box">
+        <div class="empty-state">이야기를 불러오는 중...</div>
+      </section>
+
+      <form id="story-form">
+        <div class="input-row">
+          <input id="author-input" class="short-input" type="text" placeholder="작성자 이름" maxlength="12" required />
+          <input id="sentence-input" class="grow-input" type="text" placeholder="다음 한 문장을 이어 써주세요 (최대 120자)" maxlength="120" required />
+          <button type="submit" id="submit-btn" class="primary-btn">등록</button>
+        </div>
+      </form>
+    </div>
   </main>
 
   <script type="module">
@@ -226,9 +315,7 @@
       getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // ==========================================
-    // 1. 본인의 Firebase 설정값으로 교체하세요
-    // ==========================================
+    // 본인의 Firebase 설정값으로 교체하세요
     const firebaseConfig = {
   apiKey: "AIzaSyBwvv-mekYovu9u0x-_zH-bvDCKyVa2Dag",
   authDomain: "write-repeat.firebaseapp.com",
@@ -238,64 +325,161 @@
   messagingSenderId: "826221077416",
   appId: "1:826221077416:web:c9e89cc51505a94f58b39d"
 };
-
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
-    const storiesRef = collection(db, "graduation_novel");
+
+    const entryView = document.getElementById("entry-view");
+    const roomView = document.getElementById("room-view");
+    const codeForm = document.getElementById("code-form");
+    const roomCodeInput = document.getElementById("room-code-input");
+    const roomCodeBadge = document.getElementById("room-code-badge");
+    const backBtn = document.getElementById("back-btn");
+    const copyLinkBtn = document.getElementById("copy-link-btn");
 
     const novelBox = document.getElementById("novel-box");
-    const form = document.getElementById("story-form");
+    const storyForm = document.getElementById("story-form");
     const authorInput = document.getElementById("author-input");
     const sentenceInput = document.getElementById("sentence-input");
     const submitBtn = document.getElementById("submit-btn");
 
-    // 작성자 이름 기억하기
-    authorInput.value = localStorage.getItem("relay_author") || "";
+    let currentCode = null;
+    let currentRoomDocId = null;
+    let unsubSentences = null;
 
-    // 실시간 구독 (작성 순서대로 정렬)
-    const q = query(storiesRef, orderBy("createdAt", "asc"));
-    onSnapshot(q, (snapshot) => {
-      novelBox.innerHTML = "";
+    // 한글·특수문자·공백 포함 코드를 Firestore 안전한 문서 ID로 변환
+    function codeToDocId(rawCode) {
+      const normalized = rawCode.trim().replace(/\s+/g, " ").toLowerCase();
+      const bytes = new TextEncoder().encode(normalized);
+      const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+      return `r_${hex}`;
+    }
 
-      if (snapshot.empty) {
-        novelBox.innerHTML = `
-          <div class="empty-state">
-            아직 쓰인 문장이 없습니다.<br />
-            졸업 이야기의 <strong>첫 문장</strong>을 열어주세요!
-          </div>`;
-        return;
+    function updateUrlCode(code) {
+      try {
+        const url = new URL(window.location.href);
+        if (code) {
+          url.searchParams.set("room", code);
+        } else {
+          url.searchParams.delete("room");
+        }
+        window.history.replaceState({}, "", url.toString());
+      } catch (e) {
+        // file:// 환경에서는 무시
+      }
+    }
+
+    function showEntry() {
+      currentCode = null;
+      currentRoomDocId = null;
+      updateUrlCode(null);
+
+      if (unsubSentences) {
+        unsubSentences();
+        unsubSentences = null;
       }
 
-      snapshot.docs.forEach((doc, index) => {
-        const data = doc.data();
-        const card = document.createElement("article");
-        card.className = "sentence-card";
+      roomView.classList.add("hidden");
+      entryView.classList.remove("hidden");
+      roomCodeInput.focus();
+    }
 
-        const timeStr = data.createdAt
-          ? data.createdAt.toDate().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" })
-          : "방금 전";
+    function enterRoom(rawCode) {
+      const displayCode = rawCode.trim().replace(/\s+/g, " ");
+      if (!displayCode) return;
 
-        card.innerHTML = `
-          <p class="sentence-text"></p>
-          <div class="sentence-meta">
-            <span class="author-tag"></span>
-            <span>#${index + 1} · ${timeStr}</span>
-          </div>
-        `;
-        // XSS 방지를 위해 textContent 사용
-        card.querySelector(".sentence-text").textContent = data.text;
-        card.querySelector(".author-tag").textContent = `✍️ ${data.author}`;
+      if (unsubSentences) {
+        unsubSentences();
+        unsubSentences = null;
+      }
 
-        novelBox.appendChild(card);
-      });
+      currentCode = displayCode;
+      currentRoomDocId = codeToDocId(displayCode);
+      updateUrlCode(displayCode);
 
-      // 새 문장이 추가되면 자동으로 맨 아래로 스크롤
-      novelBox.scrollTop = novelBox.scrollHeight;
+      entryView.classList.add("hidden");
+      roomView.classList.remove("hidden");
+      roomCodeBadge.textContent = `✉️ 작별 · 코드: ${displayCode}`;
+      authorInput.value = localStorage.getItem("relay_author") || "";
+      novelBox.innerHTML = `<div class="empty-state">이야기를 불러오는 중...</div>`;
+
+      const sentencesRef = collection(db, "farewell_rooms", currentRoomDocId, "sentences");
+      const q = query(sentencesRef, orderBy("createdAt", "asc"));
+
+      unsubSentences = onSnapshot(
+        q,
+        (snapshot) => {
+          novelBox.innerHTML = "";
+
+          if (snapshot.empty) {
+            novelBox.innerHTML = `
+              <div class="empty-state">
+                아직 남겨진 문장이 없습니다.<br />
+                이 코드의 <strong>첫 문장</strong>을 열어주세요.
+              </div>`;
+            return;
+          }
+
+          snapshot.docs.forEach((docSnap, index) => {
+            const item = docSnap.data();
+            const card = document.createElement("article");
+            card.className = "sentence-card";
+
+            const timeStr = item.createdAt
+              ? item.createdAt.toDate().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" })
+              : "방금 전";
+
+            card.innerHTML = `
+              <p class="sentence-text"></p>
+              <div class="sentence-meta">
+                <span class="author-tag"></span>
+                <span>#${index + 1} · ${timeStr}</span>
+              </div>
+            `;
+            card.querySelector(".sentence-text").textContent = item.text;
+            card.querySelector(".author-tag").textContent = `✍️ ${item.author}`;
+
+            novelBox.appendChild(card);
+          });
+
+          novelBox.scrollTop = novelBox.scrollHeight;
+        },
+        (err) => {
+          novelBox.innerHTML = `<div class="empty-state">불러오기에 실패했습니다.<br />Firebase 설정과 규칙을 확인해주세요.</div>`;
+          console.error(err);
+        }
+      );
+    }
+
+    // 코드 입력으로 입장
+    codeForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      enterRoom(roomCodeInput.value);
+    });
+
+    // 다른 코드로 돌아가기
+    backBtn.addEventListener("click", showEntry);
+
+    // 현재 코드 링크 복사
+    copyLinkBtn.addEventListener("click", async () => {
+      if (!currentCode) return;
+      const url = new URL(window.location.href);
+      url.searchParams.set("room", currentCode);
+      const shareUrl = url.toString();
+
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        copyLinkBtn.textContent = "복사됨!";
+        setTimeout(() => { copyLinkBtn.textContent = "링크 복사"; }, 1500);
+      } catch (err) {
+        prompt("아래 링크를 복사해 공유하세요:", shareUrl);
+      }
     });
 
     // 문장 등록
-    form.addEventListener("submit", async (e) => {
+    storyForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (!currentRoomDocId) return;
+
       const author = authorInput.value.trim();
       const text = sentenceInput.value.trim();
       if (!author || !text) return;
@@ -304,7 +488,8 @@
       submitBtn.disabled = true;
 
       try {
-        await addDoc(storiesRef, {
+        const sentencesRef = collection(db, "farewell_rooms", currentRoomDocId, "sentences");
+        await addDoc(sentencesRef, {
           author,
           text,
           createdAt: serverTimestamp()
@@ -312,12 +497,18 @@
         sentenceInput.value = "";
         sentenceInput.focus();
       } catch (err) {
-        alert("저장에 실패했습니다. Firebase 설정을 확인해주세요.");
+        alert("저장에 실패했습니다. Firebase 설정과 규칙을 확인해주세요.");
         console.error(err);
       } finally {
         submitBtn.disabled = false;
       }
     });
+
+    // 초기 진입: 주소에 ?room=코드 가 있으면 바로 접속
+    const initialCode = new URLSearchParams(window.location.search).get("room");
+    if (initialCode && initialCode.trim()) {
+      enterRoom(initialCode);
+    }
 
     // 배경 꽃잎 18개 생성
     const petalsContainer = document.getElementById("petals");
@@ -325,7 +516,7 @@
       const petal = document.createElement("div");
       petal.className = "petal";
       petal.style.left = Math.random() * 100 + "vw";
-      petal.style.animationDuration = 8 + Math.random() * 8 + "s";
+      petal.style.animationDuration = 10 + Math.random() * 10 + "s";
       petal.style.animationDelay = Math.random() * 10 + "s";
       petal.style.transform = `scale(${0.6 + Math.random() * 0.8})`;
       petalsContainer.appendChild(petal);
